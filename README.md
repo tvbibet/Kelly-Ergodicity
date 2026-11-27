@@ -14,7 +14,7 @@ In practice the edge is estimated rather than known. Plugging an estimate into t
 
 ![Expected growth of naive and optimally scaled Kelly as a function of the length of the data](figures/04_growth_vs_data.png)
 
-**[Try the interactive app](https://ÄNDERN.streamlit.app)**: change the game, the leverage, the length of the data or the blackjack bankroll and watch the results update.
+**[Try the interactive app]([https://kelly-ergodicity.streamlit.app])**: change the game, the leverage, the length of the data or the blackjack bankroll and watch the results update.
 
 ## Key results
 
