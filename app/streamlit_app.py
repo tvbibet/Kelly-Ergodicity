@@ -1,18 +1,15 @@
-"""Interactive companion to the notebooks: run with `streamlit run app/streamlit_app.py`."""
+"""Interactive companion to the Notebooks: run with `streamlit run app/streamlit_app.py`."""
 
 from __future__ import annotations
-
 import sys
 from pathlib import Path
-
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
 
-# Make the package importable without installation (e.g. on Streamlit Community Cloud)
+# Make the package importable without installation (Streamlit Community Cloud)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from kelly_ergodicity import (  # noqa: E402
@@ -93,7 +90,7 @@ st.title("Kelly & Ergodicity")
 st.markdown(
     "Why a bet with a positive expected value can still ruin almost everyone who plays it, "
     "how much you should stake instead, and why you should stake even less when your edge is only estimated. "
-    f"Derivations and simulation checks are in the [notebooks]({REPO_URL})."
+    f"You will find derivations and simulation checks in the [Notebooks]({https://github.com/tvbibet/Kelly-Ergodicity})."
 )
 
 # Coin game parameters shared by tabs 1 and 2 (defaults: +50% / -40% on a fair coin, full stake)
@@ -155,7 +152,7 @@ with tabs[0]:
             "Lower the stake in the sidebar to see the paradox disappear."
         )
     elif ens > 1:
-        st.markdown("At this stake the typical player grows too: expected value and time average have the same sign.")
+        st.markdown("At this stake the typical player also grows: the expected value and the time average have the same sign.")
     else:
         st.markdown("This game has no positive expected value, so neither the average nor the typical player gains.")
 
@@ -171,7 +168,7 @@ with tabs[1]:
     g_now = float(growth_rate(fraction, gain, loss, p))
 
     if f_star <= 0:
-        st.info("This game has no edge (expected return ≤ 0). The Kelly criterion says: do not bet.")
+        st.info("This game has no edge (expected return ≤ 0). According to the Kelly criterion, you should not bet.")
     f_kelly = min(max(f_star, 0.0), 1.0)
     g_star = float(growth_rate(f_kelly, gain, loss, p))
     f_zero = breakeven_fraction(gain, loss, p)
@@ -209,8 +206,8 @@ with tabs[1]:
     if f_star > 1:
         st.caption("Kelly would stake more than 100% of wealth here, i.e. borrow. The chart stops at 100%.")
     st.markdown(
-        "Near the optimum the curve is flat, so betting somewhat less than Kelly costs little. "
-        "Betting more than Kelly quickly destroys growth: in the default game, twice the Kelly stake gives zero growth."
+        "Near the optimum, the curve is flat, so betting slightly less than Kelly costs little. "
+        "However, betting more than Kelly quickly destroys growth: in the default game, twice the Kelly stake results in zero growth."
     )
 
 
@@ -272,15 +269,15 @@ with tabs[2]:
     p10 = float(prob_below_within(1 - dd, c_mult, sr, 10))
     st.markdown(
         f"Within the next **10 years** the probability of falling {dd:.0%} below today's wealth is **{p10:.1%}**. "
-        "Assumes normal returns, constant parameters, continuous rebalancing and free borrowing; "
-        "real markets with fat tails are riskier."
+        "This assumes normal returns, constant parameters, continuous rebalancing and free borrowing. "
+        "Real markets with fat tails are riskier."
     )
 
 
 # ---------------------------------------------------------------- 4 · estimated edge
 
 with tabs[3]:
-    st.subheader("Kelly when the edge is estimated from T years of data")
+    st.subheader("Kelly, when the edge is estimated from T years of data")
     st.latex(r"E[g] = c\,SR^2 - \frac{c^2}{2}\Big(SR^2 + \frac{1}{T}\Big), \qquad c^* = \frac{T\,SR^2}{T\,SR^2 + 1}")
     c1, c2, c3 = st.columns(3)
     sr_true = c1.slider("True Sharpe ratio", 0.05, 1.0, 0.25, 0.05)
@@ -339,8 +336,8 @@ with tabs[3]:
 
     with st.expander("Selection bias: Kelly on the best of N backtests"):
         st.markdown(
-            "Suppose you test N strategies that all have **zero** edge, each over T years, and size the winner with "
-            "Kelly. The estimated Sharpe ratio of the winner is the maximum of N noisy estimates, and you lose "
+            "Suppose you test N strategies, each with **zero** edge, over T years and size the winner using the "
+            "Kelly criterion. The estimated Sharpe ratio of the winner is the maximum of N noisy estimates, and you lose "
             "at the rate you expected to gain: g = −(c · SR̂)² / 2."
         )
         n_tests = st.select_slider("Number of strategies tested, N", [1, 2, 5, 10, 20, 50, 100, 200, 500, 1_000], value=100)
@@ -349,7 +346,7 @@ with tabs[3]:
         m[0].metric("Expected best estimated SR", f"{sr_best:.2f}")
         m[1].metric("Growth with naive Kelly", pct(-sr_best**2 / 2, 1))
         m[2].metric(f"Growth with your c = {c_user:.2f}", pct(-(c_user * sr_best) ** 2 / 2, 1))
-        st.caption("Shrinkage reduces the damage but cannot remove selection bias; that needs a correction for the number of tests.")
+        st.caption("Although shrinkage reduces the damage, it cannot remove selection bias. This requires a correction for the number of tests.")
 
 
 # ---------------------------------------------------------------- 5 · blackjack
@@ -358,8 +355,8 @@ with tabs[4]:
     st.subheader("Kelly bet sizing for a card counter")
     st.caption(
         "Hi-Lo true counts are simulated from a shuffled six-deck shoe (75% penetration). "
-        "Assumed: edge = −0.5% + 0.5% per true count, variance per hand 1.3. "
-        "Kelly bet = edge / variance, never below the table minimum when playing."
+        "The following is assumed: edge = −0.5% + 0.5% per true count and variance per hand = 1.3. "
+        "The Kelly bet = edge / variance and is never below the table minimum when playing."
     )
     c1, c2, c3 = st.columns(3)
     bankroll = c1.select_slider("Bankroll in table minimums",
@@ -404,9 +401,9 @@ with tabs[4]:
     ax.legend(loc="lower right", fontsize=8)
     show(fig)
     st.markdown(
-        "Playing every round forces minimum bets at negative counts. With a small bankroll these bets are a large "
-        "share of it, so growth turns negative. Only joining favourable counts (wonging) avoids this."
+        "Playing every round requires minimum bets at negative counts. With a small bankroll, these bets account for a large "
+        "share of it, resulting in negative growth. The only way to avoid this is to only join favourable counts (wonging)."
     )
 
 st.divider()
-st.caption("Illustration of the Kelly criterion for educational purposes, not investment or gambling advice.")
+st.caption("This illustration of the Kelly criterion is for educational purposes only and should not be taken as investment or gambling advice.")
