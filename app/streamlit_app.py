@@ -90,7 +90,7 @@ st.title("Kelly & Ergodicity")
 st.markdown(
     "Why a bet with a positive expected value can still ruin almost everyone who plays it, "
     "how much you should stake instead, and why you should stake even less when your edge is only estimated. "
-    f"You will find derivations and simulation checks in the [Notebooks]({https://github.com/tvbibet/Kelly-Ergodicity})."
+    f"You will find derivations and simulation checks in the [Notebooks](REPO_URL})."
 )
 
 # Coin game parameters shared by tabs 1 and 2 (defaults: +50% / -40% on a fair coin, full stake)
